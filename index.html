@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Someone Special ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color:white;
+    text-align:center;
+}
+
+/* Login Screen */
+#loginScreen {
+    padding:100px 20px;
+}
+
+input {
+    padding:12px;
+    border-radius:20px;
+    border:none;
+    width:220px;
+    text-align:center;
+    font-size:16px;
+    margin-top:10px;
+    background:white;
+    color:#ff4b5c;
+    font-weight:bold;
+}
+
+button {
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff4b5c;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+button:hover { transform:scale(1.1); }
+
+#errorMsg {
+    margin-top:15px;
+    font-weight:bold;
+}
+
+/* Hidden Website Content */
+#mainContent {
+    display:none;
+    padding:40px 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    margin:20px auto;
+    padding:25px;
+    border-radius:20px;
+    max-width:650px;
+}
+
+/* Image */
+.kitty-gallery img {
+    width:260px;
+    border-radius:20px;
+    margin-top:15px;
+    box-shadow:0 0 20px rgba(255,255,255,0.7);
+}
+
+/* Shaking button */
+.love-btn {
+    font-size:18px;
+    animation: shake 1s infinite;
+}
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Love burst emojis */
+.love-emoji {
+    position: fixed;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+    pointer-events: none;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+}
+
+footer { padding:25px; font-size:14px; opacity:0.9; }
+</style>
+</head>
+
+<body>
+
+<div id="loginScreen">
+    <h1>🔐 Private Page</h1>
+    <p>Only for the most special person 💖</p>
+    <p><b>What is our anniversary date?</b></p>
+    <input type="password" id="dateInput" placeholder="DD.MM.YYYY">
+    <br>
+    <button onclick="checkDate()">Unlock ❤️</button>
+    <div id="errorMsg"></div>
+</div>
+
+<div id="mainContent">
+    <h1>Hi My Love 💕</h1>
+
+    <div class="card">
+        <h2>Why I Adore You</h2>
+        <p>You make my life brighter, my heart lighter, and every day more beautiful 🌸</p>
+    </div>
+
+    <div class="card">
+        <div class="kitty-gallery">
+            <img src="couple.jpg" alt="Cute Couple">
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>You’ve Got Mail 💌</h2>
+        <button class="love-btn" onclick="openLetter()">📬 Open Me</button>
+        <br><br>
+        <button onclick="loveBurst()">💖 Surprise Me</button>
+
+        <p id="loveLetter" style="display:none; margin-top:20px; font-size:18px;">
+            I love you my cutuu. <br><br>
+            You are my princess, my baby and my world. <br><br>
+            You're the best partner ever. ❤️
+        </p>
+    </div>
+
+    <footer>
+        Made with all my ❤️ by Aditya
+    </footer>
+</div>
+
+<script>
+function checkDate() {
+    var input = document.getElementById("dateInput").value.trim();
+    var cleanedInput = input.replace(/[.\-\/\s]/g, "");
+    var correctDate = "12112024";
+
+    if(cleanedInput === correctDate) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+    } else {
+        document.getElementById("errorMsg").innerHTML = "Hmm… that’s not right 🥺 Try again!";
+    }
+}
+
+function openLetter() {
+    document.getElementById("loveLetter").style.display = "block";
+}
+
+function loveBurst() {
+    const emojis = ["💖","💕","💘","💝","❤️"];
+    
+    for(let i = 0; i < 40; i++) {
+        const emoji = document.createElement("div");
+        emoji.className = "love-emoji";
+        emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.top = Math.random() * 100 + "vh";
+        
+        document.body.appendChild(emoji);
+        
+        setTimeout(() => emoji.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
